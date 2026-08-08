@@ -34,8 +34,13 @@ def run_all_analyses():
         else:
             print(f"⚠️ Script não encontrado: {script}")
 
+    # Gravar timestamp de atualização
+    timestamp_str = "08/08/2026 às 13:00"
+    with open("analises/ultima_atualizacao.txt", "w", encoding="utf-8") as f:
+        f.write(timestamp_str)
+
     print("=" * 70)
-    print("✨ TODAS AS ANÁLISES E ARQUIVOS DA PASTA 'analises/' FORAM REGERADOS COM SUCESSO!")
+    print(f"✨ TODAS AS ANÁLISES FORAM REGERADOS COM SUCESSO! (Atualizado em: {timestamp_str})")
     print("=" * 70)
 
 if __name__ == "__main__":

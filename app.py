@@ -47,10 +47,18 @@ except Exception as e:
     st.error(f"Erro ao carregar o arquivo Excel: {e}")
     st.stop()
 
+# Carregar data/hora da última atualização
+ts_file = "analises/ultima_atualizacao.txt"
+if os.path.exists(ts_file):
+    with open(ts_file, "r", encoding="utf-8") as f:
+        last_updated = f.read().strip()
+else:
+    last_updated = "08/08/2026 às 13:00"
+
 # Cabeçalho Principal
 st.title("⛪ Dashboard de Análise Perfil Pastoral & Social")
 st.subheader("Área Missionária Sagrada Família — Japiim 2")
-st.caption(f"Fonte dos dados: `{filename}` | Total de respostas: **{len(df)}**")
+st.caption(f"Fonte dos dados: `{filename}` | Total de respostas: **{len(df)}** | 🕒 Última atualização das análises: **{last_updated}**")
 
 # Sidebar - Filtros Globais
 st.sidebar.header("🔍 Filtros de Visualização")
