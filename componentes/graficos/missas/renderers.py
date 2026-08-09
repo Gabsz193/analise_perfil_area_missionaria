@@ -13,7 +13,8 @@ def render_missas_view(df_filtered: pd.DataFrame = None):
         return
 
     df_temporal = df_filtered.dropna(subset=['Start time', 'Qual a sua comunidade?']).copy()
-    df_temporal['Start_dt'] = pd.to_datetime(df_temporal['Start time'])
+    df_temporal['Start_dt'] = pd.to_datetime(df_temporal['Start time'], dayfirst=True, errors='coerce')
+    df_temporal = df_temporal.dropna(subset=['Start_dt'])
     df_temporal['Data'] = df_temporal['Start_dt'].dt.date
     df_temporal['Data_Str'] = df_temporal['Start_dt'].dt.strftime('%Y-%m-%d')
     df_temporal['Hora'] = df_temporal['Start_dt'].dt.hour
@@ -49,11 +50,14 @@ def render_missas_view(df_filtered: pd.DataFrame = None):
         events.append({
             "id": f"event_{idx}",
             "title": f"{com}: {row['Quantidade']}",
-            "start": row['Data_Str'],
+            "start": str(row['Data_Str']),
             "backgroundColor": color,
             "borderColor": color,
             "allDay": True
         })
+
+    # Data inicial dinâmica (evita calendário vazio em ambientes de servidor)
+    initial_date_str = st.session_state['selected_calendar_date'].strftime('%Y-%m-%d')
 
     # Opções do FullCalendar
     calendar_options = {
@@ -65,11 +69,16 @@ def render_missas_view(df_filtered: pd.DataFrame = None):
             "right": "dayGridMonth,listMonth"
         },
         "initialView": "dayGridMonth",
-        "initialDate": "2026-08-01",
+        "initialDate": initial_date_str,
         "height": 550
     }
 
     custom_css = """
+        iframe[title="streamlit_calendar.calendar"] {
+            height: 600px !important;
+            width: 100% !important;
+            display: block !important;
+        }
         .fc {
             min-height: 550px !important;
             font-family: inherit;
@@ -87,14 +96,37 @@ def render_missas_view(df_filtered: pd.DataFrame = None):
         }
     """
 
-    # 1. Renderizar o componente FullCalendar
-    state = calendar(
-        events=events,
-        options=calendar_options,
-        custom_css=custom_css,
-        callbacks=["dateClick", "eventClick", "select"],
-        key="missas_fullcalendar_component"
-    )
+    # 1. Renderizar o componente FullCalendar com Fallback Seguro
+    state = None
+    calendar_error = False
+
+    try:
+        state = calendar(
+            events=events,
+            options=calendar_options,
+            custom_css=custom_css,
+            callbacks=["dateClick", "eventClick", "select"],
+            key="missas_fullcalendar_component"
+        )
+    except Exception as e:
+        calendar_error = True
+        st.warning("Visualização alternativa ativada: o componente de calendário customizado encontrou uma restrição no navegador/servidor.")
+
+    # Fallback Nativo via Plotly Heatmap se o componente de iframe não carregar no servidor
+    if calendar_error:
+        st.subheader("Visão Geral das Respostas por Dia (Heatmap Nativo)")
+        df_heat = df_counts_dia_com.pivot(index='Qual a sua comunidade?', columns='Data_Str', values='Quantidade').fillna(0)
+        fig_heat = px.imshow(
+            df_heat,
+            labels=dict(x="Data", y="Comunidade", color="Respostas"),
+            x=df_heat.columns,
+            y=df_heat.index,
+            color_continuous_scale="Blues",
+            aspect="auto",
+            text_auto=True
+        )
+        fig_heat.update_layout(height=350)
+        st.plotly_chart(fig_heat, width='stretch')
 
     # 2. Capturar clique no calendário e atualizar o dia selecionado imediatamente nesta mesma execução
     clicked_date_str = None
