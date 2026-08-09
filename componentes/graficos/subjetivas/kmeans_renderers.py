@@ -1,8 +1,13 @@
 import streamlit as st
 import pandas as pd
+import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
-from analises.analise_subjetivas.kmeans_clustering import executar_pipeline_kmeans
+from sklearn.manifold import TSNE
+from analises.analise_subjetivas.kmeans_clustering import (
+    executar_pipeline_kmeans,
+    vetorizar_e_gerar_embeddings
+)
 
 def render_kmeans_view(df_filtered: pd.DataFrame = None):
     st.header("Clustering Científico K-Means (Text Embeddings & Técnica do Joelho)")
@@ -51,7 +56,7 @@ def render_kmeans_view(df_filtered: pd.DataFrame = None):
         st.warning(f"A coluna '{pergunta_selecionada}' não foi encontrada nos dados.")
         return
 
-    # Executar pipeline de ML K-Means sem trava rígida de 10
+    # Executar pipeline de ML K-Means
     with st.spinner("Vetorizando respostas e calculando a curva do joelho (Elbow Method)..."):
         res_ml = executar_pipeline_kmeans(
             df_filtered, 
@@ -64,7 +69,7 @@ def render_kmeans_view(df_filtered: pd.DataFrame = None):
         st.warning("Poucas respostas textuais válidas para executar o algoritmo K-Means nesta pergunta.")
         return
 
-    df_clustered = res_ml['df_clustered']
+    df_clustered = res_ml['df_clustered'].copy()
     res_joelho = res_ml['res_joelho']
     k_usado = res_ml['k_usado']
     optimal_k = res_joelho['optimal_k']
@@ -91,12 +96,56 @@ def render_kmeans_view(df_filtered: pd.DataFrame = None):
 
     st.markdown("---")
 
-    # 2. Gráfico da Técnica do Joelho (Elbow Curve)
+    col_top_name = 'Tópico K-Means (Embeddings)'
+    col_comunidade = 'Qual a sua comunidade?'
+
+    # 2. Mapa de Dispersão 2D Semântico (t-SNE Embeddings)
+    st.subheader("Mapa de Dispersão 2D Semântico dos Clusters (t-SNE Embeddings)")
+    st.caption("Passe o cursor do mouse sobre qualquer ponto para visualizar a resposta textual completa do fiel e a sua comunidade.")
+
+    with st.spinner("Calculando projeção 2D via t-SNE..."):
+        textos = df_clustered[pergunta_selecionada].tolist()
+        X_embeddings, _, _, _ = vetorizar_e_gerar_embeddings(textos)
+        
+        n_samples = X_embeddings.shape[0]
+        perplexity = min(30, max(5, n_samples // 4))
+        
+        tsne = TSNE(n_components=2, perplexity=perplexity, random_state=42, init='pca', learning_rate='auto')
+        coords_2d = tsne.fit_transform(X_embeddings)
+        
+        df_clustered['Dimensão 1 (t-SNE)'] = coords_2d[:, 0]
+        df_clustered['Dimensão 2 (t-SNE)'] = coords_2d[:, 1]
+        df_clustered['Texto Hover'] = df_clustered[pergunta_selecionada].apply(lambda t: str(t)[:150] + ("..." if len(str(t)) > 150 else ""))
+
+    fig_2d = px.scatter(
+        df_clustered,
+        x='Dimensão 1 (t-SNE)',
+        y='Dimensão 2 (t-SNE)',
+        color=col_top_name,
+        hover_name='Texto Hover',
+        hover_data={
+            col_comunidade: True if col_comunidade in df_clustered.columns else False,
+            'Dimensão 1 (t-SNE)': False,
+            'Dimensão 2 (t-SNE)': False
+        },
+        height=650
+    )
+    fig_2d.update_traces(marker=dict(size=10, opacity=0.85, line=dict(width=1, color='white')))
+    fig_2d.update_layout(
+        legend_title_text='Tópicos K-Means Descobertos',
+        xaxis_title="Dimensão 1 (t-SNE)",
+        yaxis_title="Dimensão 2 (t-SNE)"
+    )
+    st.plotly_chart(fig_2d, width='stretch')
+
+    st.markdown("---")
+
+    # 3. Gráfico da Técnica do Joelho (Elbow Curve) e Silhouette
     col_g1, col_g2 = st.columns([1, 1])
     
     with col_g1:
         st.subheader(f"Gráfico da Técnica do Joelho (K de 2 a {max_k_slider})")
-        st.caption("Sem a limitação de 10 grupos, o gráfico expande para encontrar o número ideal de tópicos granulares que minimizam o agrupamento genérico.")
+        st.caption("Identificação do número ideal de tópicos granulares que minimizam o agrupamento genérico.")
         
         fig_elbow = go.Figure()
         fig_elbow.add_trace(go.Scatter(
@@ -122,14 +171,14 @@ def render_kmeans_view(df_filtered: pd.DataFrame = None):
             xaxis_title="Número de Clusters (K)",
             yaxis_title="Soma dos Quadrados Intra-Cluster (WCSS)",
             xaxis=dict(tickmode='linear', tick0=2, dtick=2),
-            height=400,
+            height=380,
             showlegend=True
         )
         st.plotly_chart(fig_elbow, width='stretch')
 
     with col_g2:
         st.subheader("Qualidade de Separação (Silhouette Score)")
-        st.caption("Valores mais altos indicam grupos mais distintos e menos respostas genéricas misturadas.")
+        st.caption("Valores mais altos indicam grupos mais distintos e bem separados.")
         
         fig_sil = go.Figure()
         fig_sil.add_trace(go.Scatter(
@@ -147,16 +196,15 @@ def render_kmeans_view(df_filtered: pd.DataFrame = None):
             xaxis_title="Número de Clusters (K)",
             yaxis_title="Silhouette Score",
             xaxis=dict(tickmode='linear', tick0=2, dtick=2),
-            height=400
+            height=380
         )
         st.plotly_chart(fig_sil, width='stretch')
 
     st.markdown("---")
 
-    # 3. Gráfico de Distribuição dos Tópicos Granulares
+    # 4. Gráfico de Distribuição dos Tópicos Granulares
     st.subheader(f"Distribuição dos {k_usado} Tópicos K-Means Descobertos")
     
-    col_top_name = 'Tópico K-Means (Embeddings)'
     counts_topicos = df_clustered[col_top_name].value_counts().reset_index()
     counts_topicos.columns = ['Tópico Descoberto (K-Means)', 'Quantidade de Respostas']
     counts_topicos['% do Total'] = (counts_topicos['Quantidade de Respostas'] / len(df_clustered) * 100).round(1)
@@ -177,8 +225,7 @@ def render_kmeans_view(df_filtered: pd.DataFrame = None):
     fig_top.update_traces(textposition='outside')
     st.plotly_chart(fig_top, width='stretch')
 
-    # 4. Distribuição dos Tópicos por Comunidade
-    col_comunidade = 'Qual a sua comunidade?'
+    # 5. Distribuição dos Tópicos por Comunidade
     if col_comunidade in df_clustered.columns:
         st.subheader("Distribuição dos Tópicos por Comunidade")
         
@@ -199,7 +246,7 @@ def render_kmeans_view(df_filtered: pd.DataFrame = None):
 
     st.markdown("---")
 
-    # 5. Tabela Interativa de Inspeção dos Tópicos K-Means
+    # 6. Tabela Interativa de Inspeção dos Tópicos K-Means
     st.subheader("Inspeção de Respostas Textuais por Tópico K-Means")
     
     topicos_lista = sorted(df_clustered[col_top_name].unique())
