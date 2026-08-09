@@ -3,7 +3,7 @@
 
 # Core Dashboard & Web Server
 streamlit>=1.30.0
-streamlit-calendar==1.4.0
+streamlit-calendar>=1.4.0
 python-dotenv>=1.0.0
 uvicorn>=0.30.0
 
