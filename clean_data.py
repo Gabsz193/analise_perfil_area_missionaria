@@ -124,7 +124,7 @@ def clean_excel():
     mask_totalmente_vazio = df[cols_formulario].isna().all(axis=1)
     qtd_removidos = mask_totalmente_vazio.sum()
     if qtd_removidos > 0:
-        print(f"🧹 Removidas {qtd_removidos} respostas totalmente vazias/em branco.")
+        print(f"Removidas {qtd_removidos} respostas totalmente vazias/em branco.")
         df = df[~mask_totalmente_vazio].copy()
 
     # 5. Tratar desalinhamento de colunas (Faixa etária / Comunidade)
@@ -201,12 +201,50 @@ def clean_excel():
         df.loc[mask_nao_com_texto, col_sim_nao] = 'Não'
         df.loc[mask_nao_com_texto, col_qual] = np.nan
 
-    # 11. Salvar aba limpa concatenada
+    # 11. Padronização de Bairros
+    if 'Bairro ou região onde mora?' in df.columns:
+        def padronizar_bairro(val):
+            if pd.isna(val): return np.nan
+            import unicodedata
+            text = str(val).strip().upper()
+            text = unicodedata.normalize('NFKD', text).encode('ASCII', 'ignore').decode('utf-8')
+            
+            if not text or text == 'NAN' or 'NAO RESP' in text or 'NAO INF' in text:
+                return 'Não Informado'
+                
+            if 'JAP' in text:
+                if '1' in text or ' I' in text or text.endswith(' I'): return 'Japiim 1'
+                if '2' in text or 'II' in text or 'LL' in text or '3' in text: return 'Japiim 2'
+                return 'Japiim'
+            
+            if 'NOVA REP' in text: return 'Nova República'
+            if 'MIRANDA' in text: return 'Eliza Miranda'
+            if '2000' in text: return 'Manaus 2000'
+            if '10' in text or 'DEZ' in text: return 'Parque 10'
+            if 'INDUS' in text or text == 'DISTRITO': return 'Distrito Industrial'
+            if 'ALEIXO' in text: return 'Aleixo / Novo Aleixo'
+            if 'FLORES' in text: return 'Flores'
+            if 'MAUAZ' in text or 'JARDIM MAUA' in text: return 'Mauazinho'
+            if 'PETR' in text: return 'Petrópolis'
+            
+            # Capitalize properly any other neighborhood
+            return text.title()
+            
+        df['Bairro ou região onde mora?'] = df['Bairro ou região onde mora?'].apply(padronizar_bairro)
+
+    # 12. Agrupamento Subjetivo por IA Gemini (Máximo de 10 grupos por coluna)
+    try:
+        from analises.analise_subjetivas.nlp_gemini_clustering import aplicar_agrupamento_gemini
+        df = aplicar_agrupamento_gemini(df)
+    except Exception as e:
+        print(f"Erro ao aplicar agrupamento Gemini: {e}")
+
+    # 13. Salvar aba limpa concatenada
     writer = pd.ExcelWriter(file_output, engine='openpyxl')
     df.to_excel(writer, sheet_name='Sheet1', index=False)
     writer.close()
     
-    print(f"✅ Planilha limpa e concatenada gerada com sucesso: {file_output} ({len(df)} respostas totais)")
+    print(f"Planilha limpa e concatenada gerada com sucesso: {file_output} ({len(df)} respostas totais)")
 
 if __name__ == "__main__":
     clean_excel()

@@ -154,8 +154,8 @@ def analisar_pastorais_com_fuzzy():
     
     ranking.to_csv(csv_out, index=False)
     
-    print(f"✅ [analise_pastorais_unicas] Gráfico salvo em: {graph_out}")
-    print(f"✅ [analise_pastorais_unicas] Tabela CSV salva em: {csv_out}")
+    print(f"[analise_pastorais_unicas] Gráfico salvo em: {graph_out}")
+    print(f"[analise_pastorais_unicas] Tabela CSV salva em: {csv_out}")
 
 if __name__ == "__main__":
     analisar_pastorais_com_fuzzy()

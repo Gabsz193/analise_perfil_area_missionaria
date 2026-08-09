@@ -136,9 +136,9 @@ def analisar_dizimo_e_pastoral():
     csv_out = os.path.join(dir_out, "resumo_dizimistas_e_pastoral.csv")
     df_sub.to_csv(csv_out, index=False)
 
-    print(f"✅ [analise_dizimo_pastoral] Gráfico 1 salvo em: {graph_out1}")
-    print(f"✅ [analise_dizimo_pastoral] Gráfico 2 salvo em: {graph_out2}")
-    print(f"✅ [analise_dizimo_pastoral] Tabela CSV salva em: {csv_out}")
+    print(f"[analise_dizimo_pastoral] Gráfico 1 salvo em: {graph_out1}")
+    print(f"[analise_dizimo_pastoral] Gráfico 2 salvo em: {graph_out2}")
+    print(f"[analise_dizimo_pastoral] Tabela CSV salva em: {csv_out}")
 
 if __name__ == "__main__":
     analisar_dizimo_e_pastoral()

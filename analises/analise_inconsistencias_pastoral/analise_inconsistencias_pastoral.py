@@ -45,7 +45,7 @@ def analisar_inconsistencias_pastoral():
     
     df_inconsistentes[cols_existentes].to_csv(csv_out, index=False)
     
-    print(f"✅ [analise_inconsistencias_pastoral] Tabela CSV salva em: {csv_out}")
+    print(f"[analise_inconsistencias_pastoral] Tabela CSV salva em: {csv_out}")
 
 if __name__ == "__main__":
     analisar_inconsistencias_pastoral()

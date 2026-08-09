@@ -1,0 +1,131 @@
+"Participa de algum grupo, pastoral ou movimento?",Faixa etária,Escolaridade,Estado civil,Quantidade
+Não,0 a 6 anos,Ensino fundamental,Solteiro(a),2
+Não,18 a 29 anos,Ensino médio,Casado(a) | União estável,3
+Não,18 a 29 anos,Ensino médio,Solteiro(a),9
+Não,18 a 29 anos,Ensino superior completo,Casado(a) | União estável,7
+Não,18 a 29 anos,Ensino superior completo,Solteiro(a),4
+Não,18 a 29 anos,Ensino superior incompleto,Casado(a) | União estável,4
+Não,18 a 29 anos,Ensino superior incompleto,Solteiro(a),22
+Não,18 a 29 anos,Mestrado,Solteiro(a),1
+Não,18 a 29 anos,Pós-graduação,Casado(a) | União estável,4
+Não,18 a 29 anos,Pós-graduação,Solteiro(a),2
+Não,30 a 49 anos,Doutorado,Casado(a) | União estável,3
+Não,30 a 49 anos,Doutorado,Separado(a) | Divorciado(a),2
+Não,30 a 49 anos,Doutorado,Solteiro(a),1
+Não,30 a 49 anos,Ensino médio,Casado(a) | União estável,10
+Não,30 a 49 anos,Ensino médio,Separado(a) | Divorciado(a),2
+Não,30 a 49 anos,Ensino médio,Solteiro(a),8
+Não,30 a 49 anos,Ensino superior completo,Casado(a) | União estável,19
+Não,30 a 49 anos,Ensino superior completo,Separado(a) | Divorciado(a),1
+Não,30 a 49 anos,Ensino superior completo,Solteiro(a),10
+Não,30 a 49 anos,Ensino superior incompleto,Casado(a) | União estável,9
+Não,30 a 49 anos,Ensino superior incompleto,Separado(a) | Divorciado(a),2
+Não,30 a 49 anos,Ensino superior incompleto,Solteiro(a),2
+Não,30 a 49 anos,Mestrado,Casado(a) | União estável,2
+Não,30 a 49 anos,Pós-graduação,Casado(a) | União estável,36
+Não,30 a 49 anos,Pós-graduação,Separado(a) | Divorciado(a),5
+Não,30 a 49 anos,Pós-graduação,Solteiro(a),14
+Não,30 a 49 anos,Pós-graduação,Viúvo(a),3
+Não,50 a 60 anos,Doutorado,Casado(a) | União estável,1
+Não,50 a 60 anos,Ensino fundamental,Casado(a) | União estável,4
+Não,50 a 60 anos,Ensino fundamental,Separado(a) | Divorciado(a),1
+Não,50 a 60 anos,Ensino fundamental,Solteiro(a),7
+Não,50 a 60 anos,Ensino fundamental,Viúvo(a),1
+Não,50 a 60 anos,Ensino médio,Casado(a) | União estável,12
+Não,50 a 60 anos,Ensino médio,Separado(a) | Divorciado(a),2
+Não,50 a 60 anos,Ensino médio,Solteiro(a),4
+Não,50 a 60 anos,Ensino médio,Viúvo(a),1
+Não,50 a 60 anos,Ensino superior completo,Casado(a) | União estável,12
+Não,50 a 60 anos,Ensino superior completo,Separado(a) | Divorciado(a),3
+Não,50 a 60 anos,Ensino superior completo,Solteiro(a),5
+Não,50 a 60 anos,Ensino superior completo,Viúvo(a),2
+Não,50 a 60 anos,Ensino superior incompleto,Casado(a) | União estável,1
+Não,50 a 60 anos,Ensino superior incompleto,Separado(a) | Divorciado(a),1
+Não,50 a 60 anos,Ensino superior incompleto,Solteiro(a),6
+Não,50 a 60 anos,Mestrado,Casado(a) | União estável,2
+Não,50 a 60 anos,Mestrado,Separado(a) | Divorciado(a),1
+Não,50 a 60 anos,Pós-graduação,Casado(a) | União estável,11
+Não,50 a 60 anos,Pós-graduação,Separado(a) | Divorciado(a),5
+Não,50 a 60 anos,Pós-graduação,Solteiro(a),10
+Não,50 a 60 anos,Pós-graduação,Viúvo(a),3
+Não,61 a 70 anos,Doutorado,Casado(a) | União estável,1
+Não,61 a 70 anos,Ensino fundamental,Casado(a) | União estável,1
+Não,61 a 70 anos,Ensino fundamental,Solteiro(a),1
+Não,61 a 70 anos,Ensino fundamental,Viúvo(a),2
+Não,61 a 70 anos,Ensino médio,Casado(a) | União estável,6
+Não,61 a 70 anos,Ensino médio,Separado(a) | Divorciado(a),2
+Não,61 a 70 anos,Ensino médio,Solteiro(a),3
+Não,61 a 70 anos,Ensino médio,Viúvo(a),4
+Não,61 a 70 anos,Ensino superior completo,Casado(a) | União estável,7
+Não,61 a 70 anos,Ensino superior completo,Separado(a) | Divorciado(a),1
+Não,61 a 70 anos,Ensino superior completo,Solteiro(a),5
+Não,61 a 70 anos,Ensino superior completo,Viúvo(a),1
+Não,61 a 70 anos,Ensino superior incompleto,Casado(a) | União estável,3
+Não,61 a 70 anos,Ensino superior incompleto,Separado(a) | Divorciado(a),2
+Não,61 a 70 anos,Mestrado,Casado(a) | União estável,2
+Não,61 a 70 anos,Mestrado,Viúvo(a),1
+Não,61 a 70 anos,Pós-doutorado,Viúvo(a),1
+Não,61 a 70 anos,Pós-graduação,Casado(a) | União estável,7
+Não,61 a 70 anos,Pós-graduação,Separado(a) | Divorciado(a),3
+Não,61 a 70 anos,Pós-graduação,Solteiro(a),1
+Não,61 a 70 anos,Pós-graduação,Viúvo(a),1
+Não,7 a 17 anos,Ensino fundamental,Solteiro(a),20
+Não,7 a 17 anos,Ensino fundamental,Viúvo(a),1
+Não,7 a 17 anos,Ensino médio,Solteiro(a),7
+Não,90 anos,Ensino médio,Viúvo(a),1
+Não,Acima de 71 anos,Ensino fundamental,Casado(a) | União estável,3
+Não,Acima de 71 anos,Ensino fundamental,Solteiro(a),4
+Não,Acima de 71 anos,Ensino fundamental,Viúvo(a),8
+Não,Acima de 71 anos,Ensino médio,Casado(a) | União estável,7
+Não,Acima de 71 anos,Ensino médio,Solteiro(a),2
+Não,Acima de 71 anos,Ensino médio,Viúvo(a),7
+Não,Acima de 71 anos,Ensino superior completo,Casado(a) | União estável,5
+Não,Acima de 71 anos,Ensino superior completo,Solteiro(a),1
+Não,Acima de 71 anos,Ensino superior completo,Viúvo(a),3
+Não,Acima de 71 anos,Ensino superior incompleto,Casado(a) | União estável,2
+Não,Acima de 71 anos,Ensino superior incompleto,Separado(a) | Divorciado(a),2
+Não,Acima de 71 anos,Ensino superior incompleto,Solteiro(a),1
+Não,Acima de 71 anos,Mestrado,Separado(a) | Divorciado(a),1
+Não,Acima de 71 anos,Pós-doutorado,Viúvo(a),1
+Não,Acima de 71 anos,Pós-graduação,Viúvo(a),2
+Sim,0 a 6 anos,Ensino fundamental,Solteiro(a),1
+Sim,18 a 29 anos,Ensino médio,Solteiro(a),4
+Sim,18 a 29 anos,Ensino superior completo,Casado(a) | União estável,1
+Sim,18 a 29 anos,Ensino superior completo,Solteiro(a),3
+Sim,18 a 29 anos,Ensino superior incompleto,Solteiro(a),5
+Sim,18 a 29 anos,Pós-graduação,Casado(a) | União estável,3
+Sim,18 a 29 anos,Pós-graduação,Solteiro(a),2
+Sim,30 a 49 anos,Ensino médio,Casado(a) | União estável,2
+Sim,30 a 49 anos,Ensino médio,Solteiro(a),3
+Sim,30 a 49 anos,Ensino superior completo,Casado(a) | União estável,8
+Sim,30 a 49 anos,Ensino superior completo,Separado(a) | Divorciado(a),3
+Sim,30 a 49 anos,Ensino superior completo,Solteiro(a),1
+Sim,30 a 49 anos,Mestrado,Casado(a) | União estável,1
+Sim,30 a 49 anos,Pós-doutorado,Casado(a) | União estável,1
+Sim,30 a 49 anos,Pós-graduação,Casado(a) | União estável,13
+Sim,30 a 49 anos,Pós-graduação,Solteiro(a),4
+Sim,50 a 60 anos,Ensino fundamental,Casado(a) | União estável,1
+Sim,50 a 60 anos,Ensino médio,Casado(a) | União estável,7
+Sim,50 a 60 anos,Ensino médio,Solteiro(a),2
+Sim,50 a 60 anos,Ensino médio,Viúvo(a),1
+Sim,50 a 60 anos,Ensino superior completo,Casado(a) | União estável,5
+Sim,50 a 60 anos,Ensino superior completo,Separado(a) | Divorciado(a),2
+Sim,50 a 60 anos,Ensino superior incompleto,Casado(a) | União estável,3
+Sim,50 a 60 anos,Mestrado,Casado(a) | União estável,1
+Sim,50 a 60 anos,Pós-graduação,Casado(a) | União estável,3
+Sim,50 a 60 anos,Pós-graduação,Separado(a) | Divorciado(a),3
+Sim,50 a 60 anos,Pós-graduação,Solteiro(a),2
+Sim,61 a 70 anos,Ensino médio,Casado(a) | União estável,2
+Sim,61 a 70 anos,Ensino médio,Viúvo(a),1
+Sim,61 a 70 anos,Ensino superior incompleto,Casado(a) | União estável,1
+Sim,61 a 70 anos,Pós-doutorado,Separado(a) | Divorciado(a),1
+Sim,61 a 70 anos,Pós-graduação,Casado(a) | União estável,5
+Sim,61 a 70 anos,Pós-graduação,Viúvo(a),1
+Sim,7 a 17 anos,Ensino fundamental,Solteiro(a),14
+Sim,7 a 17 anos,Ensino médio,Casado(a) | União estável,1
+Sim,7 a 17 anos,Ensino médio,Solteiro(a),6
+Sim,7 a 17 anos,Ensino superior incompleto,Solteiro(a),1
+Sim,Acima de 71 anos,Ensino fundamental,Separado(a) | Divorciado(a),1
+Sim,Acima de 71 anos,Ensino médio,Casado(a) | União estável,2
+Sim,Acima de 71 anos,Ensino médio,Viúvo(a),1
+Sim,Acima de 71 anos,Pós-graduação,Viúvo(a),1

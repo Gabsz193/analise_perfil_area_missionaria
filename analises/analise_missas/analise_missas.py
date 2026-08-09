@@ -142,8 +142,8 @@ def analisar_respostas_por_missa():
     
     df_missas.to_csv(output_csv, index=False)
     
-    print(f"✅ [analise_missas] Gráfico salvo em: {output_graph}")
-    print(f"✅ [analise_missas] Tabela salva em: {output_csv}")
+    print(f"[analise_missas] Gráfico salvo em: {output_graph}")
+    print(f"[analise_missas] Tabela salva em: {output_csv}")
 
 if __name__ == "__main__":
     analisar_respostas_por_missa()

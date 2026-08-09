@@ -13,13 +13,13 @@ def run_analysis():
     df = pd.read_excel(file_path, sheet_name=excel.sheet_names[0])
 
     print("=== RESULTADOS APÓS HIGIENIZAÇÃO ===")
-    print("\n📌 Comunidade (Sem contaminação de faixa etária):")
+    print("\nComunidade (Sem contaminação de faixa etária):")
     print(df['Qual a sua comunidade?'].value_counts(dropna=False).to_string())
 
-    print("\n📌 Faixa Etária (Consolidada):")
+    print("\nFaixa Etária (Consolidada):")
     print(df['Faixa etária'].value_counts(dropna=False).to_string())
 
-    print("\n📌 Situação Ocupacional (Sem ponto e vírgula extra):")
+    print("\nSituação Ocupacional (Sem ponto e vírgula extra):")
     print(df['Situação ocupacional'].value_counts(dropna=False).to_string())
 
 if __name__ == "__main__":

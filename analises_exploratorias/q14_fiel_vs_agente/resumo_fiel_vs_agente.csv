@@ -1,0 +1,68 @@
+Tipo de Preenchimento,Faixa etária,Escolaridade,Quantidade
+Agente,0 a 6 anos,Ensino fundamental,1
+Agente,18 a 29 anos,Ensino médio,2
+Agente,18 a 29 anos,Ensino superior completo,1
+Agente,18 a 29 anos,Ensino superior incompleto,5
+Agente,18 a 29 anos,Pós-graduação,2
+Agente,30 a 49 anos,Ensino médio,10
+Agente,30 a 49 anos,Ensino superior completo,5
+Agente,30 a 49 anos,Ensino superior incompleto,3
+Agente,30 a 49 anos,Pós-graduação,6
+Agente,50 a 60 anos,Ensino fundamental,11
+Agente,50 a 60 anos,Ensino médio,19
+Agente,50 a 60 anos,Ensino superior completo,11
+Agente,50 a 60 anos,Ensino superior incompleto,6
+Agente,50 a 60 anos,Mestrado,1
+Agente,50 a 60 anos,Pós-graduação,10
+Agente,61 a 70 anos,Doutorado,1
+Agente,61 a 70 anos,Ensino fundamental,5
+Agente,61 a 70 anos,Ensino médio,8
+Agente,61 a 70 anos,Ensino superior completo,6
+Agente,61 a 70 anos,Ensino superior incompleto,3
+Agente,61 a 70 anos,Mestrado,2
+Agente,61 a 70 anos,Pós-doutorado,1
+Agente,61 a 70 anos,Pós-graduação,5
+Agente,7 a 17 anos,Ensino fundamental,25
+Agente,7 a 17 anos,Ensino médio,6
+Agente,7 a 17 anos,Ensino superior incompleto,1
+Agente,90 anos,Ensino médio,1
+Agente,Acima de 71 anos,Ensino fundamental,10
+Agente,Acima de 71 anos,Ensino médio,16
+Agente,Acima de 71 anos,Ensino superior completo,4
+Agente,Acima de 71 anos,Ensino superior incompleto,4
+Agente,Acima de 71 anos,Mestrado,1
+Agente,Acima de 71 anos,Pós-doutorado,1
+Agente,Acima de 71 anos,Pós-graduação,2
+Fiel,0 a 6 anos,Ensino fundamental,2
+Fiel,18 a 29 anos,Ensino médio,14
+Fiel,18 a 29 anos,Ensino superior completo,14
+Fiel,18 a 29 anos,Ensino superior incompleto,27
+Fiel,18 a 29 anos,Mestrado,1
+Fiel,18 a 29 anos,Pós-graduação,9
+Fiel,30 a 49 anos,Doutorado,6
+Fiel,30 a 49 anos,Ensino médio,15
+Fiel,30 a 49 anos,Ensino superior completo,37
+Fiel,30 a 49 anos,Ensino superior incompleto,11
+Fiel,30 a 49 anos,Mestrado,3
+Fiel,30 a 49 anos,Pós-doutorado,1
+Fiel,30 a 49 anos,Pós-graduação,69
+Fiel,50 a 60 anos,Doutorado,1
+Fiel,50 a 60 anos,Ensino fundamental,3
+Fiel,50 a 60 anos,Ensino médio,12
+Fiel,50 a 60 anos,Ensino superior completo,19
+Fiel,50 a 60 anos,Ensino superior incompleto,5
+Fiel,50 a 60 anos,Mestrado,3
+Fiel,50 a 60 anos,Pós-graduação,27
+Fiel,61 a 70 anos,Ensino médio,11
+Fiel,61 a 70 anos,Ensino superior completo,8
+Fiel,61 a 70 anos,Ensino superior incompleto,3
+Fiel,61 a 70 anos,Mestrado,1
+Fiel,61 a 70 anos,Pós-doutorado,1
+Fiel,61 a 70 anos,Pós-graduação,14
+Fiel,7 a 17 anos,Ensino fundamental,13
+Fiel,7 a 17 anos,Ensino médio,8
+Fiel,Acima de 71 anos,Ensino fundamental,9
+Fiel,Acima de 71 anos,Ensino médio,4
+Fiel,Acima de 71 anos,Ensino superior completo,5
+Fiel,Acima de 71 anos,Ensino superior incompleto,1
+Fiel,Acima de 71 anos,Pós-graduação,1

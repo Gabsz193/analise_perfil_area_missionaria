@@ -1,0 +1,15 @@
+Situação ocupacional,Renda (Participa de algum programa social do Governo?),Quantidade
+Aposentado(a),Não,96
+Aposentado(a),Sim,8
+Autônomo(a),Não,68
+Autônomo(a),Sim,12
+Desempregado(a),Não,10
+Desempregado(a),Sim,3
+Do lar,Não,29
+Do lar,Sim,9
+Empregado(a),Não,208
+Empregado(a),Sim,6
+Estudante,Não,64
+Estudante,Sim,13
+Estudante ;Do lar,Sim,1
+Estudante ;Empregado(a),Não,1
