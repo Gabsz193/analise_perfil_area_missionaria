@@ -35,7 +35,8 @@ def render_missas_view(df_filtered: pd.DataFrame = None):
         'Sagrada Família': '#1f77b4',
         'Jesus Luz dos Povos': '#d62728',
         'Virgem da Piedade': '#2ca02c',
-        'São João Paulo II': '#ff7f0e'
+        'São João Paulo II': '#ff7f0e',
+        'Núcleo Sagrado Coração de Jesus': '#e6ab02'
     }
     fallback_colors = px.colors.qualitative.Set1
 

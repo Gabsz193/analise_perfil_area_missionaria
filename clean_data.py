@@ -4,8 +4,8 @@ import re
 import os
 from rapidfuzz import fuzz
 
-file_input1 = "ÁREA MISSIONÁRIA SAGRADA FAMÍLIAJAPIIM 2(1-364).xlsx"
-file_input2 = "ÁREA MISSIONÁRIA SAGRADA FAMÍLIAJAPIIM 2 (2)(1-204).xlsx"
+file_input1 = "ÁREA MISSIONÁRIA SAGRADA FAMÍLIA JAPIIM AUTOMATICO.xlsx"
+file_input2 = "ÁREA MISSIONÁRIA SAGRADA FAMÍLIA JAPIIM MANUAL.xlsx"
 file_output = "ÁREA_MISSIONÁRIA_SAGRADA_FAMÍLIA_JAPIIM_2_LIMPO.xlsx"
 
 PASTORAIS_PADRAO = {
@@ -110,17 +110,29 @@ def clean_excel():
     df1['Tipo de Preenchimento'] = 'Fiel'
     df2['Tipo de Preenchimento'] = 'Agente'
 
+    # Padronizar nomes das colunas de horário de início e conclusão
+    if 'Hora de início' in df1.columns and 'Start time' not in df1.columns:
+        df1['Start time'] = df1['Hora de início']
+    if 'Hora de conclusão' in df1.columns and 'Completion time' not in df1.columns:
+        df1['Completion time'] = df1['Hora de conclusão']
+
     # 2. Na Planilha 2: Transferir 'Data de Preenchimento:' para 'Start time' e 'Completion time'
     if 'Data de Preenchimento:' in df2.columns:
         df2['Start time'] = df2['Data de Preenchimento:']
         df2['Completion time'] = df2['Data de Preenchimento:']
         df2.drop(columns=['Data de Preenchimento:'], inplace=True)
+    elif 'Hora de início' in df2.columns and 'Start time' not in df2.columns:
+        df2['Start time'] = df2['Hora de início']
+        df2['Completion time'] = df2['Hora de conclusão']
 
     # 3. Concatenar os dois datasets
     df = pd.concat([df1, df2], ignore_index=True)
 
+    if 'Hora de início' in df.columns and 'Start time' in df.columns:
+        df['Hora de início'] = df['Hora de início'].fillna(df['Start time'])
+
     # 4. Remover respostas totalmente vazias (onde não houve preenchimento de perguntas)
-    cols_formulario = [c for c in df.columns if c not in ['ID', 'Start time', 'Completion time', 'Email', 'Name', 'Last modified time']]
+    cols_formulario = [c for c in df.columns if c not in ['ID', 'Start time', 'Completion time', 'Hora de início', 'Hora de conclusão', 'Email', 'Name', 'Last modified time', 'Tipo de Preenchimento']]
     mask_totalmente_vazio = df[cols_formulario].isna().all(axis=1)
     qtd_removidos = mask_totalmente_vazio.sum()
     if qtd_removidos > 0:
@@ -138,15 +150,20 @@ def clean_excel():
         df.loc[mask_troca & df['Faixa etária'].isna(), 'Faixa etária'] = df.loc[mask_troca, 'Qual a sua comunidade?']
         df.loc[mask_troca, 'Qual a sua comunidade?'] = np.nan
 
-    # 6. Regra de inferência de comunidade por horário (Primeiro dia da pesquisa - 01/08/2026)
+    # 6. Regra de inferência de comunidade por horário (Primeiro dia da pesquisa - 01/08/2026 e anteriores)
     if 'Start time' in df.columns and 'Qual a sua comunidade?' in df.columns:
         df['Start time_dt'] = pd.to_datetime(df['Start time'])
         mask_sem_comunidade = df['Qual a sua comunidade?'].isna() & (df['Start time_dt'] <= '2026-08-01 23:59:59')
         
-        mask_sagrada = mask_sem_comunidade & (df['Start time_dt'].dt.hour < 19)
+        mask_sagrada = mask_sem_comunidade & (
+            (df['Start time_dt'] < '2026-08-01 00:00:00') | 
+            ((df['Start time_dt'].dt.date == pd.to_datetime('2026-08-01').date()) & (df['Start time_dt'].dt.hour < 19))
+        )
         df.loc[mask_sagrada, 'Qual a sua comunidade?'] = 'Sagrada Família'
         
-        mask_jesus = mask_sem_comunidade & (df['Start time_dt'].dt.hour >= 19)
+        mask_jesus = mask_sem_comunidade & (
+            (df['Start time_dt'].dt.date == pd.to_datetime('2026-08-01').date()) & (df['Start time_dt'].dt.hour >= 19)
+        )
         df.loc[mask_jesus, 'Qual a sua comunidade?'] = 'Jesus Luz dos Povos'
         
         df.drop(columns=['Start time_dt'], inplace=True)

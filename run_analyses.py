@@ -37,7 +37,8 @@ def run_all_analyses():
             print(f"[AVISO] Script não encontrado: {script}")
 
     # Gravar timestamp de atualização
-    timestamp_str = "08/08/2026 às 13:00"
+    from datetime import datetime
+    timestamp_str = datetime.now().strftime("%d/%m/%Y às %H:%M")
     with open("analises/ultima_atualizacao.txt", "w", encoding="utf-8") as f:
         f.write(timestamp_str)
 

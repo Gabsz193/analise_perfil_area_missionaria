@@ -7,8 +7,12 @@ import json
 def gerar_analise_bairros():
     print("\n--- INICIANDO ANÁLISE TERRITORIAL (BAIRROS) ---")
     
-    # Caminho do arquivo limpo (volta 2 níveis na hierarquia de pastas)
-    file_path = "../../ÁREA_MISSIONÁRIA_SAGRADA_FAMÍLIA_JAPIIM_2_LIMPO.xlsx"
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    root_dir = os.path.dirname(os.path.dirname(script_dir))
+    
+    file_path = os.path.join(root_dir, "ÁREA_MISSIONÁRIA_SAGRADA_FAMÍLIA_JAPIIM_2_LIMPO.xlsx")
+    if not os.path.exists(file_path):
+        file_path = "ÁREA_MISSIONÁRIA_SAGRADA_FAMÍLIA_JAPIIM_2_LIMPO.xlsx"
     
     if not os.path.exists(file_path):
         print(f"Erro: Arquivo {file_path} não encontrado.")
@@ -53,10 +57,11 @@ def gerar_analise_bairros():
                         ha='left', va='center', xytext=(5, 0), textcoords='offset points', fontsize=10)
                         
     plt.tight_layout()
-    plt.savefig('bairros_por_comunidade.png', dpi=300)
+    graph_out = os.path.join(script_dir, 'bairros_por_comunidade.png')
+    plt.savefig(graph_out, dpi=300)
     plt.close()
     
-    print("[analise_bairros] Gráfico de Bairros salvo.")
+    print(f"[analise_bairros] Gráfico de Bairros salvo em: {graph_out}")
     
     # Gerar a tabela completa (todos os bairros)
     resumo = df_valid.groupby([col_bairro, col_comunidade]).size().reset_index(name='Quantidade')
@@ -64,11 +69,12 @@ def gerar_analise_bairros():
     resumo_pivot['Total'] = resumo_pivot.sum(axis=1)
     resumo_pivot = resumo_pivot.sort_values('Total', ascending=False)
     
-    resumo_pivot.to_csv('resumo_bairros_por_comunidade.csv')
-    print("[analise_bairros] Tabela CSV de Bairros salva.")
+    csv_out = os.path.join(script_dir, 'resumo_bairros_por_comunidade.csv')
+    resumo_pivot.to_csv(csv_out)
+    print(f"[analise_bairros] Tabela CSV de Bairros salva em: {csv_out}")
     
     # --- Mapeamento de Coordenadas Geográficas de Alta Precisão (OpenStreetMap / Nominatim) ---
-    coord_json = "bairros_coordenadas_precisas.json"
+    coord_json = os.path.join(script_dir, "bairros_coordenadas_precisas.json")
     if os.path.exists(coord_json):
         with open(coord_json, "r", encoding="utf-8") as f:
             coord_map = json.load(f)
@@ -127,8 +133,9 @@ def gerar_analise_bairros():
             })
             
     df_mapa = pd.DataFrame(pontos_mapa)
-    df_mapa.to_csv('coordenadas_calor.csv', index=False)
-    print("[analise_bairros] Tabela de coordenadas salvas com sucesso.")
+    csv_calor = os.path.join(script_dir, 'coordenadas_calor.csv')
+    df_mapa.to_csv(csv_calor, index=False)
+    print(f"[analise_bairros] Tabela de coordenadas salvas com sucesso em: {csv_calor}")
     
 if __name__ == "__main__":
     gerar_analise_bairros()

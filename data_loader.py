@@ -16,4 +16,5 @@ def get_last_updated():
     if os.path.exists(ts_file):
         with open(ts_file, "r", encoding="utf-8") as f:
             return f.read().strip()
-    return "08/08/2026 às 13:00"
+    from datetime import datetime
+    return datetime.now().strftime("%d/%m/%Y às %H:%M")
